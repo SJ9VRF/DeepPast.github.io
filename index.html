@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DeepPast — Archaeology, Accelerated by AI</title>
+  <meta name="description" content="A multimodal platform for discovery, 3D documentation, and field decision-making for researchers, museums, and heritage-aware infrastructure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Spectral:wght@600;700&display=swap" rel="stylesheet">
+  <meta property="og:title" content="DeepPast — Archaeology, Accelerated by AI" />
+  <meta property="og:description" content="Multimodal AI for discovery, 3D documentation, and field decisions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    .display{font-family:Spectral,serif}
+    .glass{backdrop-filter: blur(8px); background: rgba(243,232,209,.7)}
+    .hero-grad{background: radial-gradient(80% 60% at 50% 40%, #C6A15B33 0%, #1E3A8A 60%, #0B0F1A 100%)}
+    .sidebar{transform: translateX(-100%); transition: transform .25s ease}
+    .sidebar-open .sidebar{transform: translateX(0)}
+    @media (min-width:1024px){.sidebar{transform:none}}
+    .fade-up{opacity:0; transform:translateY(16px); transition: all .5s ease}
+    .fade-up.show{opacity:1; transform:translateY(0)}
+    .btn-gold{background:#C6A15B; color:#0B0F1A}
+    .btn-outline{border:1px solid rgba(255,255,255,.2)}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"DeepPast",
+    "url":"https://deeppast.ai",
+    "logo":"https://deeppast.ai/logo.png",
+    "sameAs":["https://www.linkedin.com/company/deeppast"]
+  }
+  </script>
+</head>
+<body class="bg-[#0B0F1A] text-white">
+  <div id="cookie" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] w-[95%] md:w-[720px] p-4 rounded-xl bg-white/10 backdrop-blur border border-white/15 hidden">
+    <div class="flex flex-col md:flex-row md:items-center gap-3">
+      <p class="text-sm text-white/80">We use analytics to improve DeepPast. See our <a href="#" class="underline">Privacy</a>.</p>
+      <div class="ml-auto flex gap-2">
+        <button id="cookieAccept" class="px-4 py-2 rounded btn-gold font-semibold">Accept</button>
+        <button id="cookieDecline" class="px-4 py-2 rounded btn-outline">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="backdrop" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-50 w-72 bg-[#0B0F1A] border-r border-white/10">
+    <div class="h-16 flex items-center justify-between px-4 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-[#C6A15B]" aria-hidden="true"></div>
+        <span class="display text-lg">DeepPast</span>
+      </div>
+      <button id="closeSidebar" class="lg:hidden p-2 rounded hover:bg白/10" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="p-4 space-y-2 text-sm">
+      <a href="#top" class="block px-3 py-2 rounded hover:bg-white/10">Overview</a>
+      <a href="#value" class="block px-3 py-2 rounded hover:bg-white/10">Value</a>
+      <details class="group">
+        <summary class="px-3 py-2 rounded hover:bg-white/10 cursor-pointer list-none flex items-center justify-between">
+          <span>Products</span><span class="text-white/60 group-open:rotate-90 transition">›</span>
+        </summary>
+        <div class="mt-1 ml-3 space-y-1">
+          <a href="#products" class="block px-3 py-2 rounded hover:bg-white/10">Survey AI</a>
+          <a href="#products" class="block px-3 py-2 rounded hover:bg-white/10">Field Copilot</a>
+          <a href="#products" class="block px-3 py-2 rounded hover:bg-white/10">3D Lab</a>
+          <a href="#products" class="block px-3 py-2 rounded hover:bg-white/10">Heritage Ops</a>
+        </div>
+      </details>
+      <a href="#solutions" class="block px-3 py-2 rounded hover:bg-white/10">Solutions</a>
+      <a href="#cases" class="block px-3 py-2 rounded hover:bg-white/10">Case Studies</a>
+      <a href="#science" class="block px-3 py-2 rounded hover:bg-white/10">Science</a>
+      <a href="#security" class="block px-3 py-2 rounded hover:bg-white/10">Security</a>
+      <a href="#pricing" class="block px-3 py-2 rounded hover:bg-white/10">Pricing</a>
+      <a href="#investors" class="block px-3 py-2 rounded hover:bg-white/10">Investors</a>
+      <a href="#faq" class="block px-3 py-2 rounded hover:bg-white/10">FAQ</a>
+      <div class="pt-3 border-t border-white/10"></div>
+      <a href="#demo" class="block px-3 py-2 rounded btn-gold text-[#0B0F1A] font-semibold">Book a Demo</a>
+      <a href="#" class="block px-3 py-2 rounded btn-outline">Download Deck</a>
+      <a href="#" class="block px-3 py-2 rounded hover:bg-white/10">Investor Login</a>
+    </nav>
+    <div class="mt-auto p-4 text-xs text-white/60">© <span id="year"></span> DeepPast.</div>
+  </aside>
+
+  <div id="top" class="min-h-screen lg:pl-72">
+    <header class="sticky top-0 z-30 bg-[#0B0F1A]/80 backdrop-blur">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button id="openSidebar" class="p-2 rounded hover:bg-white/10" aria-label="Open menu">☰</button>
+          <div class="w-9 h-9 rounded bg-[#C6A15B]" aria-hidden="true"></div>
+          <span class="display text-xl">DeepPast</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#products" class="hover:text-[#C6A15B]">Products</a>
+          <a href="#solutions" class="hover:text-[#C6A15B]">Solutions</a>
+          <a href="#pricing" class="hover:text-[#C6A15B]">Pricing</a>
+          <a href="#science" class="hover:text-[#C6A15B]">Science</a>
+          <a href="#security" class="hover:text-[#C6A15B]">Security</a>
+          <a href="#resources" class="hover:text-[#C6A15B]">Resources</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="#demo" class="px-4 py-2 rounded btn-gold text-sm font-semibold">Book a Demo</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-grad">
+      <div class="max-w-7xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div class="fade-up">
+          <h1 class="display text-4xl md:text-5xl leading-tight">Archaeology, accelerated by AI.</h1>
+          <p class="mt-4 text-white/80">A multimodal platform for discovery, 3D documentation, and field decision-making—built for researchers, museums, and heritage & construction projects.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#demo" class="px-5 py-3 rounded btn-gold font-semibold">Book a Demo</a>
+            <a href="#overview" class="px-5 py-3 rounded btn-outline">Watch 2-min Overview</a>
+          </div>
+          <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+            <div class="glass rounded p-4 text-[#0B0F1A]"><div class="text-2xl font-extrabold">4×</div><div class="text-sm">Faster site ID</div></div>
+            <div class="glass rounded p-4 text-[#0B0F1A]"><div class="text-2xl font-extrabold">35%</div><div class="text-sm">Lower field costs</div></div>
+            <div class="glass rounded p-4 text-[#0B0F1A]"><div class="text-2xl font-extrabold">92%</div><div class="text-sm">Multimodal accuracy</div></div>
+          </div>
+        </div>
+        <div class="bg-white/5 rounded-xl aspect-video flex items-center justify-center fade-up">
+          <span class="text-white/60 text-sm">Place product video / screen here</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="value" class="max-w-7xl mx-auto px-4 py-16">
+      <h2 class="display text-3xl">From map to trench—end-to-end in one platform</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded bg-white/5"><h3 class="font-semibold mb-2">Faster Discovery</h3><p class="text-white/80">Prioritize zones using LiDAR, aerial imagery, field text, and GIS layers.</p></div>
+        <div class="p-6 rounded bg-white/5"><h3 class="font-semibold mb-2">Live Documentation</h3><p class="text-white/80">3D scans + voice notes → standards-compliant reports automatically.</p></div>
+        <div class="p-6 rounded bg-white/5"><h3 class="font-semibold mb-2">Field Decisions</h3><p class="text-white/80">Adaptive checklists, risk alerts, and prioritized maps for crews.</p></div>
+      </div>
+    </section>
+
+    <section id="products" class="max-w-7xl mx-auto px-4 py-16">
+      <h2 class="display text-3xl">DeepPast Platform</h2>
+      <div class="mt-8 grid md:grid-cols-4 gap-6">
+        <div class="bg-white/5 p-5 rounded"><h3 class="font-semibold">Survey AI</h3><p class="text-white/80 mt-2">Risk maps & regional prioritization.</p></div>
+        <div class="bg-white/5 p-5 rounded"><h3 class="font-semibold">Field Copilot</h3><p class="text-white/80 mt-2">Mobile offline, speech↔text, motif recognition, GPS offsetting.</p></div>
+        <div class="bg-white/5 p-5 rounded"><h3 class="font-semibold">3D Lab</h3><p class="text-white/80 mt-2">Reconstruction, measurement, museum-grade documentation.</p></div>
+        <div class="bg-white/5 p-5 rounded"><h3 class="font-semibold">Heritage Ops</h3><p class="text-white/80 mt-2">Project management, versioning, secure archive/export.</p></div>
+      </div>
+    </section>
+
+    <section id="solutions" class="max-w-7xl mx-auto px-4 py-16">
+      <h2 class="display text-3xl">Solutions for every stakeholder</h2>
+      <div class="mt-8 grid md:grid-cols-4 gap-6 text-sm">
+        <div class="bg-white/5 p-5 rounded"><h3 class="font-semibold">Universities & Researchers</h3><p class="text-white/80 mt-2">Data mining, metadata dashboards, reproducibility.</p></div>
+        <div class="bg-white/5 p-5 rounded"><h3 class="font-semibold">Museums</h3><p class="text-white/80 mt-2">Smart cataloging, digital twins, narrative layers.</p></div>
+        <div class="bg-white/5 p-5 rounded"><h3 class="font-semibold">Heritage Agencies</h3><p class="text-white/80 mt-2">Impact assessments & protection priority.</p></div>
+        <div class="bg-white/5 p-5 rounded"><h3 class="font-semibold">Construction / CRM</h3><p class="text-white/80 mt-2">Reduced stoppages, compliance, fast reports.</p></div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-16">
+      <h2 class="display text-3xl">Trusted by heritage leaders</h2>
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-6 gap-6 opacity-80">
+        <div class="h-10 bg-white/10 rounded"></div><div class="h-10 bg-white/10 rounded"></div><div class="h-10 bg-white/10 rounded"></div><div class="h-10 bg-white/10 rounded"></div><div class="h-10 bg-white/10 rounded"></div><div class="h-10 bg-white/10 rounded"></div>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <blockquote class="bg-white/5 rounded p-6 text-white/80">“Survey AI reduced our pre-dig scouting time dramatically.”<div class="mt-3 text-white/60 text-sm">— Research PI</div></blockquote>
+        <blockquote class="bg-white/5 rounded p-6 text-white/80">“3D Lab helped our team standardize measurements and speed cataloging.”<div class="mt-3 text-white/60 text-sm">— Museum Director</div></blockquote>
+        <blockquote class="bg-white/5 rounded p-6 text-white/80">“Compliance reports went from days to minutes.”<div class="mt-3 text-white/60 text-sm">— Heritage Agency</div></blockquote>
+      </div>
+    </section>
+
+    <section id="cases" class="max-w-7xl mx-auto px-4 py-16">
+      <h2 class="display text-3xl">Case Studies</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="bg-white/5 rounded p-5"><h3 class="font-semibold">Roman Road Detection</h3><p class="text-white/80 mt-2">120 km²; identification time ↓ 60%</p></div>
+        <div class="bg-white/5 rounded p-5"><h3 class="font-semibold">Oasis Site Mapping</h3><p class="text-white/80 mt-2">LiDAR/photo alignment error to 8 cm</p></div>
+        <div class="bg-white/5 rounded p-5"><h3 class="font-semibold">Museum X Digitization</h3><p class="text-white/80 mt-2">5,000 objects; semantic search &lt; 1 s</p></div>
+      </div>
+      <a href="#" class="inline-block mt-6 px-5 py-3 rounded btn-outline">Download Case Pack</a>
+    </section>
+
+    <section id="science" class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="display text-3xl">Science & Ethics</h2>
+        <p class="text-white/80 mt-4">Publications, datasets, model cards, uncertainty & limitations.</p>
+        <a href="#" class="inline-block mt-4 px-5 py-3 rounded bg-white/10">Read Our Science</a>
+      </div>
+      <div id="security">
+        <h2 class="display text-3xl">Security & Compliance</h2>
+        <p class="text-white/80 mt-4">Encryption, SSO/SAML, RBAC, audit logs, data residency, DPA.</p>
+        <a href="#" class="inline-block mt-4 px-5 py-3 rounded bg-white/10">Security Whitepaper</a>
+      </div>
+    </section>
+
+    <section id="pricing" class="max-w-7xl mx-auto px-4 py-16">
+      <h2 class="display text-3xl">Clear Pricing</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="bg-white/5 p-6 rounded"><h3 class="font-semibold text-xl">Starter</h3><p class="text-white/70 mt-2">5 users, 200 GB, Survey AI Lite</p><a href="#demo" class="mt-4 inline-block px-4 py-2 rounded btn-gold">Get Started</a></div>
+        <div class="bg-white/10 p-6 rounded ring-2 ring-[#C6A15B]"><h3 class="font-semibold text-xl">Pro</h3><p class="text-white/70 mt-2">25 users, 2 TB, Field Copilot + 3D Lab</p><a href="#demo" class="mt-4 inline-block px-4 py-2 rounded btn-gold">Start Trial</a></div>
+        <div class="bg-white/5 p-6 rounded"><h3 class="font-semibold text-xl">Enterprise</h3><p class="text-white/70 mt-2">Unlimited, VPC/On-Prem, 99.9% SLA</p><a href="#sales" class="mt-4 inline-block px-4 py-2 rounded btn-outline">Talk to Sales</a></div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-16">
+      <h2 class="display text-3xl">Estimate your ROI</h2>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="bg-white/5 p-6 rounded">
+          <label class="block text-sm mb-2">Avg. monthly surveys</label>
+          <input id="roi_surveys" type="number" class="w-full p-3 rounded bg-white/10" value="12">
+          <label class="block text-sm mt-4 mb-2">Cost per survey (USD)</label>
+          <input id="roi_cost" type="number" class="w-full p-3 rounded bg-white/10" value="3000">
+          <label class="block text-sm mt-4 mb-2">% redundant/avoidable work</label>
+          <input id="roi_redundant" type="number" class="w-full p-3 rounded bg-white/10" value="25">
+          <button id="roi_btn" class="mt-4 px-4 py-2 rounded btn-gold font-semibold">Calculate</button>
+        </div>
+        <div class="bg-white/5 p-6 rounded">
+          <div class="text-white/80">Projected monthly savings:</div>
+          <div id="roi_result" class="text-4xl mt-2 display">$0</div>
+          <div class="text-white/60 mt-2 text-sm">Assumes faster identification + lower redundant fieldwork.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="investors" class="max-w-7xl mx-auto px-4 py-12 bg-white/5 rounded">
+      <h2 class="display text-2xl">For Investors</h2>
+      <ul class="mt-4 list-disc pl-5 text-white/80 space-y-1">
+        <li>Market: Heritage + AEC + Museums</li>
+        <li>Revenue: SaaS + Enterprise + data/digital-twin services</li>
+        <li>Defensibility: domain-specific data + multimodal models</li>
+        <li>12-month roadmap: offline mobile, auto-reporting, protection recommender</li>
+      </ul>
+      <div class="mt-4 flex gap-3">
+        <a href="#" class="px-4 py-2 rounded btn-gold">Investor Deck</a>
+        <a href="#contact" class="px-4 py-2 rounded btn-outline">Request Intro</a>
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-7xl mx-auto px-4 py-16">
+      <h2 class="display text-3xl">FAQ</h2>
+      <div class="mt-6 divide-y divide-white/10">
+        <details class="py-4">
+          <summary class="cursor-pointer font-semibold">How do you verify predictions?</summary>
+          <p class="mt-2 text-white/80">We expose uncertainty bands, require human sign-off for sensitive actions, and log model versions with reproducible configs.</p>
+        </details>
+        <details class="py-4">
+          <summary class="cursor-pointer font-semibold">Can we use it offline?</summary>
+          <p class="mt-2 text-white/80">Yes. Field Copilot runs offline. Conflicts are resolved on sync with a clear audit trail.</p>
+        </details>
+        <details class="py-4">
+          <summary class="cursor-pointer font-semibold">Who owns the data?</summary>
+          <p class="mt-2 text-white/80">You do. We provide DPA, data residency, and detailed audit logs.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="demo" class="max-w-3xl mx-auto px-4 py-16">
+      <h2 class="display text-3xl text-center">Book a Demo</h2>
+      <form class="mt-8 grid gap-4">
+        <input class="p-3 rounded bg-white/10" placeholder="Full name" />
+        <input class="p-3 rounded bg-white/10" placeholder="Organization" />
+        <input type="email" class="p-3 rounded bg-white/10" placeholder="Work email" />
+        <input class="p-3 rounded bg-white/10" placeholder="Use case (short)" />
+        <select class="p-3 rounded bg-white/10"><option>Timeline</option><option>ASAP</option><option>1–3 months</option><option>3–6 months</option></select>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" /> Send me the Science Pack</label>
+        <button class="mt-2 px-5 py-3 rounded btn-gold font-semibold">Send</button>
+      </form>
+    </section>
+
+    <footer class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-4 gap-6 text-sm text-white/70">
+        <div><div class="display text-xl text-white">DeepPast</div><p class="mt-2">AI for cultural heritage.</p></div>
+        <div id="resources"><h4 class="font-semibold text-white">Company</h4><ul class="mt-3 space-y-2"><li>About</li><li>Careers</li><li>Press</li></ul></div>
+        <div><h4 class="font-semibold text-white">Resources</h4><ul class="mt-3 space-y-2"><li>Docs</li><li>Case Studies</li><li>Security</li></ul></div>
+        <div id="contact"><h4 class="font-semibold text-white">Contact</h4><p class="mt-3">hello@deeppast.ai</p></div>
+      </div>
+      <div class="max-w-7xl mx_auto px-4 pb-8 flex items-center justify-between text-xs text-white/50">
+        <div>© <span id="year"></span> DeepPast. All rights reserved.</div>
+        <div class="flex gap-3"><a href="#" class="hover:underline">Legal</a><a href="#" class="hover:underline">Privacy</a><a href="#" class="hover:underline">Cookies</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <button id="backToTop" class="hidden fixed bottom-6 right-6 z-40 px-3 py-2 rounded bg-white/10 backdrop-blur border border-white/20">↑ Top</button>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const html = document.documentElement;
+    const sidebar = document.getElementById('sidebar');
+    const openBtn = document.getElementById('openSidebar');
+    const closeBtn = document.getElementById('closeSidebar');
+    const backdrop = document.getElementById('backdrop');
+    function openSidebarFn(){ sidebar.classList.add('!translate-x-0'); backdrop.classList.remove('hidden'); html.classList.add('sidebar-open'); }
+    function closeSidebarFn(){ sidebar.classList.remove('!translate-x-0'); backdrop.classList.add('hidden'); html.classList.remove('sidebar-open'); }
+    openBtn?.addEventListener('click', openSidebarFn);
+    closeBtn?.addEventListener('click', closeSidebarFn);
+    backdrop?.addEventListener('click', closeSidebarFn);
+    const io = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('show')), {threshold: 0.1});
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 600){ btt.classList.remove('hidden'); } else { btt.classList.add('hidden'); }
+    });
+    btt.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+    function calcROI(){
+      const n = +document.getElementById('roi_surveys')?.value || 0;
+      const c = +document.getElementById('roi_cost')?.value || 0;
+      const r = (+document.getElementById('roi_redundant')?.value || 0)/100;
+      const savings = n * c * r * 0.4 + n * c * 0.1;
+      const el = document.getElementById('roi_result'); if(el) el.textContent = "$" + Math.round(savings).toLocaleString();
+    }
+    document.getElementById('roi_btn')?.addEventListener('click', calcROI);
+    const cookie = document.getElementById('cookie');
+    const accept = document.getElementById('cookieAccept');
+    const decline = document.getElementById('cookieDecline');
+    if(!localStorage.getItem('dp_cookie')) cookie.classList.remove('hidden');
+    accept?.addEventListener('click', ()=>{ localStorage.setItem('dp_cookie','1'); cookie.classList.add('hidden'); });
+    decline?.addEventListener('click', ()=>{ cookie.classList.add('hidden'); });
+  </script>
+</body>
+</html>
